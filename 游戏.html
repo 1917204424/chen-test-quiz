@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>小陈同学小测验</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #000;
+            color: #fff;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+        .question-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .question {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            padding: 1rem;
+            border: 1px solid #fff;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .option:hover {
+            background: rgba(255,255,255,0.1);
+        }
+        .result {
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="question-container">
+        <!-- 问题1 -->
+        <div class="question" id="q1">小陈同学的外号不包括：</div>
+        <div class="options" id="opts1">
+            <div class="option" data-q="1" data-val="a">a. 陈哥</div>
+            <div class="option" data-q="1" data-val="b">b. 小羊</div>
+            <div class="option" data-q="1" data-val="c">c. 杨杨（扬扬）</div>
+            <div class="option" data-q="1" data-val="d">d. 三木（同学）</div>
+            <div class="option" data-q="1" data-val="e">e. 墙</div>
+        </div>
+        <div class="result" id="res1"></div>
+
+        <!-- 问题2 -->
+        <div class="question" id="q2">小陈的男神：</div>
+        <div class="options" id="opts2">
+            <div class="option" data-q="2" data-val="a">a. 猪猪侠</div>
+            <div class="option" data-q="2" data-val="b">b. 大头儿子</div>
+            <div class="option" data-q="2" data-val="c">c. 道明寺</div>
+            <div class="option" data-q="2" data-val="d">d. 金刚铠甲</div>
+        </div>
+        <div class="result" id="res2"></div>
+
+        <!-- 问题3 -->
+        <div class="question" id="q3">与小陈的关系：</div>
+        <div class="options" id="opts3">
+            <div class="option" data-q="3" data-val="a">a. 恋人</div>
+            <div class="option" data-q="3" data-val="b">b. 朋友</div>
+            <div class="option" data-q="3" data-val="c">c. 陌生人</div>
+        </div>
+        <div class="result" id="res3"></div>
+    </div>
+
+    <script>
+        // 可编辑：在这里设置正确答案（根据实际情况修改）
+        const correctAnswers = {
+            1: "b", // 替换为问题1的正确选项（如"c"）
+            2: "a", // 替换为问题2的正确选项
+            3: "a"  // 替换为问题3的正确选项
+        };
+
+        // 选项点击事件
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const qNum = this.dataset.q;
+                const selectedVal = this.dataset.val;
+                const resultEl = document.getElementById(`res${qNum}`);
+                
+                if (correctAnswers[qNum] === "待设置") {
+                    resultEl.textContent = "请先在代码中设置正确答案";
+                    return;
+                }
+
+                if (selectedVal === correctAnswers[qNum]) {
+                    resultEl.textContent = "回答正确！";
+                    resultEl.style.color = "#0f0";
+                } else {
+                    resultEl.textContent = `回答错误，正确答案是${correctAnswers[qNum]}`;
+                    resultEl.style.color = "#f00";
+                }
+            });
+        });
+    </script>
+</body>
+</html>
